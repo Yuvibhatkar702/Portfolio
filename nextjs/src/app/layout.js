@@ -22,6 +22,7 @@ const dmMono = DM_Mono({
 
 export const metadata = {
   title: 'Yuvraj Bhatkar | Full Stack Developer in Pune | React & Node.js',
+  verification: { google: 'uuw_dO1chxRUcdP6p3XNJ31CGw8bLByZS8URlJASDj0' },
   alternates: { canonical: 'https://yuvibhatkar702.github.io/Portfolio/' },
   openGraph: {
     title: 'Yuvraj Bhatkar | Software Engineer',
