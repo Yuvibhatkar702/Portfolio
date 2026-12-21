@@ -1,0 +1,47 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Static snapshot from pages-release. Keep server routes out of Pages.
+          ref: 81c96dbb129c6c6649b22371f94232ac018d13c0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: nextjs
+        run: |
+          npm ci
+          npm run build
+          grep -Fq 'https://yuvibhatkar702.github.io/Portfolio/' out/index.html
+          test -s out/sitemap.xml
+          test -s out/Yuvraj_Bhatkar_Resume.pdf
+          test -s out/hero-sketch.jpg
+          test ! -d out/api
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: nextjs/out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
