@@ -1,23 +1,28 @@
+import { guard } from '@/lib/guard';
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { connectDB } from '@/lib/mongodb';
 import Contact from '@/models/Contact';
 
-export async function GET() {
+export async function GET(request) {
+  const denied = await guard(request);
+  if (denied) return denied;
   try {
     await connectDB();
     const messages = await Contact.find().sort({ createdAt: -1 }).lean();
     return NextResponse.json(messages);
   } catch (err) {
     console.error('GET /api/contact error:', err.message);
-    return NextResponse.json([], { status: 200 });
+    return NextResponse.json({ success: false }, { status: 503 });
   }
 }
 
 export async function POST(request) {
   try {
     const { name, email, message } = await request.json();
-    if (!name || !email || !message) {
+    if (![name,email,message].every(v => typeof v === 'string' && v.trim()) ||
+        name.length > 100 || message.length > 3000 || email.length > 254 ||
+        !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) {
       return NextResponse.json(
         { success: false, message: 'All fields are required.' },
         { status: 400 }
@@ -25,7 +30,7 @@ export async function POST(request) {
     }
 
     await connectDB();
-    const saved = await Contact.create({ name, email, message });
+    await Contact.create({ name, email, message });
 
     if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
       const transporter = nodemailer.createTransport({
@@ -40,36 +45,14 @@ export async function POST(request) {
         from: process.env.EMAIL_USER,
         to: process.env.TO_EMAIL || process.env.EMAIL_USER,
         subject: 'New Portfolio Contact Message',
-        html: `
-          <h3>New message from your portfolio</h3>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Message:</strong><br/>${message}</p>
-        `,
+        text: [name, email, message].join('\n\n'),
       };
-
-      const confirmMail = {
-        from: process.env.EMAIL_USER,
-        to: email,
-        subject: 'Thanks for contacting Yuvraj!',
-        html: `
-          <p>Hi <strong>${name}</strong>,</p>
-          <p>Thank you for reaching out! I've received your message and will get back to you soon.</p>
-          <br/>
-          <p>Regards,<br/>Yuvraj Bhatkar</p>
-        `,
-      };
-
-      await Promise.allSettled([
-        transporter.sendMail(notifyMail),
-        transporter.sendMail(confirmMail),
-      ]);
+      await transporter.sendMail(notifyMail).catch(() => console.warn('Notification failed'));
     }
 
     return NextResponse.json({
       success: true,
-      message: 'Message and confirmation email sent!',
-      data: saved,
+      message: 'Message received.',
     });
   } catch (err) {
     console.error('POST /api/contact error:', err.message);
@@ -80,7 +63,9 @@ export async function POST(request) {
   }
 }
 
-export async function PATCH() {
+export async function PATCH(request) {
+  const denied = await guard(request);
+  if (denied) return denied;
   // Mark all messages as read
   try {
     await connectDB();

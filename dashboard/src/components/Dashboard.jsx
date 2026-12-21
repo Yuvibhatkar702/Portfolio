@@ -1,3 +1,4 @@
+import { api } from '../api';
 import React, { useEffect, useState } from 'react';
 import { DEFAULT_PORTFOLIO_DATA } from '../data/portfolioStore';
 import {
@@ -9,7 +10,6 @@ import {
   ProfilePanel,
 } from './DashboardPanels';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 const WEBSITE_URL = import.meta.env.VITE_WEBSITE_URL || 'http://localhost:3000';
 
 const TABS = [
@@ -21,7 +21,7 @@ const TABS = [
   { id: 'profile', index: '06', label: 'PROFILE' },
 ];
 
-const Dashboard = () => {
+const Dashboard = ({ onLogout }) => {
   const [data, setData] = useState(DEFAULT_PORTFOLIO_DATA);
   const [dbStatus, setDbStatus] = useState('connecting');
   const [activeTab, setActiveTab] = useState('overview');
@@ -34,10 +34,11 @@ const Dashboard = () => {
 
   useEffect(() => {
     Promise.all([
-      fetch(`${API_BASE}/api/portfolio`).then((r) => r.json()),
-      fetch(`${API_BASE}/api/contact`).then((r) => r.json()),
+      api(`/api/portfolio`).then((r) => r.json()),
+      api(`/api/contact`).then((r) => r.json()),
     ])
       .then(([portfolio, msgs]) => {
+        if (portfolio.source !== 'mongodb' || !Array.isArray(msgs)) throw new Error('Unavailable');
         const normalizedMsgs = (Array.isArray(msgs) ? msgs : []).map((m) => ({
           ...m,
           id: m._id || m.id,
@@ -66,7 +67,7 @@ const Dashboard = () => {
         next.stats !== prev.stats ||
         next.achievement !== prev.achievement
       ) {
-        fetch(`${API_BASE}/api/portfolio`, {
+        api(`/api/portfolio`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -93,7 +94,7 @@ const Dashboard = () => {
         // Deleted messages
         prevMap.forEach((_, id) => {
           if (!nextMap.has(id)) {
-            fetch(`${API_BASE}/api/contact/${id}`, { method: 'DELETE' }).catch(() => {});
+            api(`/api/contact/${id}`, { method: 'DELETE' }).catch(() => notify('Message update failed. Reload to retry.'));
           }
         });
 
@@ -101,11 +102,11 @@ const Dashboard = () => {
         nextMap.forEach((msg, id) => {
           const old = prevMap.get(id);
           if (old && old.read !== msg.read) {
-            fetch(`${API_BASE}/api/contact/${id}`, {
+            api(`/api/contact/${id}`, {
               method: 'PATCH',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ read: msg.read }),
-            }).catch(() => {});
+            }).catch(() => notify('Message update failed. Reload to retry.'));
           }
         });
       }
@@ -117,9 +118,9 @@ const Dashboard = () => {
   const handleReset = async () => {
     if (!window.confirm('Reset all portfolio content in MongoDB back to defaults?')) return;
     try {
-      await fetch(`${API_BASE}/api/portfolio`, { method: 'POST' });
+      await api(`/api/portfolio`, { method: 'POST' });
     } catch {
-      /* ignore */
+      notify('Reset failed.'); return;
     }
     setData((prev) => ({
       ...DEFAULT_PORTFOLIO_DATA,
@@ -127,6 +128,11 @@ const Dashboard = () => {
     }));
     notify('Portfolio reset to defaults.');
   };
+
+  if (dbStatus !== 'mongodb') return <main className="p-10">
+    <p>{dbStatus === 'connecting' ? 'Loading dashboard…' : 'Unable to sync. Reload to retry.'}</p>
+    <button className="underline" onClick={onLogout}>Sign out</button>
+  </main>;
 
   const unreadCount = (data.messages || []).filter((m) => !m.read).length;
   const currentTab = TABS.find((t) => t.id === activeTab) || TABS[0];
@@ -159,6 +165,7 @@ const Dashboard = () => {
         </div>
 
         <div className="flex items-center gap-3">
+          <button onClick={onLogout} className="underline text-sm">Sign out</button>
           {toast && (
             <span className="font-mono text-[10.5px] tracking-[0.18em] uppercase bg-[#0a0a0a] text-[#f7f7f2] px-3 py-1.5 animate-fade-up">
               {toast}

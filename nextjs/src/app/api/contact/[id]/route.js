@@ -1,8 +1,11 @@
+import { guard } from '@/lib/guard';
 import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import Contact from '@/models/Contact';
 
 export async function PATCH(request, { params }) {
+  const denied = await guard(request);
+  if (denied) return denied;
   try {
     const { id } = await params;
     const { read } = await request.json();
@@ -22,7 +25,9 @@ export async function PATCH(request, { params }) {
   }
 }
 
-export async function DELETE(_request, { params }) {
+export async function DELETE(request, { params }) {
+  const denied = await guard(request);
+  if (denied) return denied;
   try {
     const { id } = await params;
     await connectDB();

@@ -1,3 +1,4 @@
+import { guard } from '@/lib/guard';
 import { NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import Portfolio from '@/models/Portfolio';
@@ -34,6 +35,8 @@ export async function GET() {
 }
 
 export async function PUT(request) {
+  const denied = await guard(request);
+  if (denied) return denied;
   try {
     const body = await request.json();
     await connectDB();
@@ -65,7 +68,9 @@ export async function PUT(request) {
   }
 }
 
-export async function POST() {
+export async function POST(request) {
+  const denied = await guard(request);
+  if (denied) return denied;
   // Reset portfolio back to default seed values
   try {
     await connectDB();
