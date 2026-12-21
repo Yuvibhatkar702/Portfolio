@@ -4,7 +4,6 @@ import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import SectionHeader from './SectionHeader';
 
-const DASHBOARD_URL = process.env.NEXT_PUBLIC_DASHBOARD_URL || 'http://localhost:3001';
 
 const NAV_LINKS = [
   { label: 'ABOUT', href: '#about' },
@@ -22,10 +21,6 @@ export default function PortfolioClient({ initialData }) {
   const [showLocation, setShowLocation] = useState(false);
   const [expandedIndex, setExpandedIndex] = useState('01');
 
-  const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState({ type: '', text: '' });
-  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => setShowLocation((prev) => !prev), 3200);
@@ -91,37 +86,6 @@ export default function PortfolioClient({ initialData }) {
     };
   }, []);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setStatus({ type: '', text: '' });
-
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      const json = await res.json();
-      if (res.ok && json.success) {
-        setStatus({ type: 'success', text: 'Message sent successfully.' });
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        setStatus({
-          type: 'error',
-          text: json.message || 'Could not send message. Please email directly.',
-        });
-      }
-    } catch {
-      setStatus({
-        type: 'error',
-        text: `Could not reach server. Please email ${profile.email} directly.`,
-      });
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   return (
     <>
       {/* Fixed Top Navbar */}
@@ -185,17 +149,6 @@ export default function PortfolioClient({ initialData }) {
                   </a>
                 </li>
               ))}
-              <li className="pt-3 mt-2 border-t border-black/10">
-                <a
-                  href={DASHBOARD_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMenuOpen(false)}
-                  className="block font-mono text-[11px] tracking-[0.25em] uppercase text-[#ff9100] hover:text-[#0a0a0a] hover:pl-2 py-1.5 transition-all duration-200"
-                >
-                  DASHBOARD ↗
-                </a>
-              </li>
             </ul>
           </div>
         </div>
@@ -213,18 +166,15 @@ export default function PortfolioClient({ initialData }) {
             {/* Left: Editorial Headline + Bio + CTA */}
             <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
               <p className="font-mono text-[11px] tracking-[0.3em] uppercase text-[#4a4a45] mb-4 animate-fade-up delay-300">
-                {profile.eyebrow}
+                Yuvraj Bhatkar · Full Stack Developer · Pune
               </p>
 
               <h1 className="leading-[0.88] tracking-tight select-none animate-fade-up delay-300">
                 <span className="block font-sketch text-[clamp(58px,9.5vw,122px)] text-[#0a0a0a]">
-                  CRAFTING
+                  YUVRAJ
                 </span>
                 <span className="block font-display text-[clamp(66px,11vw,144px)] text-[#ff9100] tracking-[0.02em]">
-                  DIGITAL
-                </span>
-                <span className="block font-sketch text-[clamp(58px,9.5vw,122px)] text-[#0a0a0a]">
-                  REALITY
+                  BHATKAR
                 </span>
               </h1>
 
@@ -245,7 +195,7 @@ export default function PortfolioClient({ initialData }) {
             {/* Right: Pencil Sketch Portrait blending into #f7f7f2 */}
             <div className="relative flex items-center justify-center lg:justify-end animate-fade-up delay-800 pointer-events-none select-none">
               <img
-                src="/hero-sketch.jpg"
+                src="/Portfolio/hero-sketch.jpg"
                 alt={`${profile.name} sketch illustration`}
                 className="w-[300px] sm:w-[360px] lg:w-[440px] h-auto object-contain mix-blend-multiply opacity-95 [mask-image:radial-gradient(ellipse_78%_86%_at_50%_52%,black_58%,transparent_100%)]"
               />
@@ -572,7 +522,7 @@ export default function PortfolioClient({ initialData }) {
                 LINKEDIN
               </a>
               <a
-                href={profile.resumeUrl}
+                href={'/Portfolio' + profile.resumeUrl}
                 download="Yuvraj_Bhatkar_Resume.pdf"
                 className="border border-[#1e1e1a] bg-[#f7f7f2] hover:bg-[#b0b0a8] text-[#0a0a0a] font-mono text-[11px] tracking-[0.22em] uppercase px-7 md:px-9 py-4 transition-all duration-200"
               >
@@ -580,78 +530,6 @@ export default function PortfolioClient({ initialData }) {
               </a>
             </div>
 
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => setShowForm((prev) => !prev)}
-                className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[#4a4a45] hover:text-[#0a0a0a] underline underline-offset-4 cursor-pointer"
-              >
-                {showForm ? 'HIDE MESSAGE FORM ×' : 'OR SEND A DIRECT MESSAGE →'}
-              </button>
-            </div>
-
-            {showForm && (
-              <form
-                onSubmit={handleSubmit}
-                className="max-w-lg mx-auto mt-8 text-left border border-[#1e1e1a] bg-[#f5f5f0] p-6 md:p-8 space-y-4 animate-fade-up"
-              >
-                <div>
-                  <label className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#4a4a45] mb-1.5">
-                    YOUR NAME
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="John Doe"
-                    className="w-full border border-black/30 bg-[#f7f7f2] px-3.5 py-2.5 font-mono text-[12px] focus:outline-none focus:border-[#0a0a0a]"
-                  />
-                </div>
-                <div>
-                  <label className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#4a4a45] mb-1.5">
-                    YOUR EMAIL
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="john@example.com"
-                    className="w-full border border-black/30 bg-[#f7f7f2] px-3.5 py-2.5 font-mono text-[12px] focus:outline-none focus:border-[#0a0a0a]"
-                  />
-                </div>
-                <div>
-                  <label className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#4a4a45] mb-1.5">
-                    MESSAGE
-                  </label>
-                  <textarea
-                    required
-                    rows="4"
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell me about your project or role..."
-                    className="w-full border border-black/30 bg-[#f7f7f2] px-3.5 py-2.5 font-mono text-[12px] focus:outline-none focus:border-[#0a0a0a]"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full border border-[#1e1e1a] bg-[#0a0a0a] text-[#f7f7f2] hover:bg-[#ff9100] hover:border-[#ff9100] hover:text-[#0a0a0a] font-mono text-[11px] tracking-[0.22em] uppercase py-3.5 transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  {submitting ? 'SENDING...' : 'SEND MESSAGE →'}
-                </button>
-                {status.text && (
-                  <p
-                    className={`font-mono text-[11.5px] pt-1 ${
-                      status.type === 'success' ? 'text-green-700' : 'text-red-700'
-                    }`}
-                  >
-                    {status.text}
-                  </p>
-                )}
-              </form>
-            )}
           </div>
         </section>
 
@@ -661,15 +539,6 @@ export default function PortfolioClient({ initialData }) {
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#4a4a45]">
               © {new Date().getFullYear()} {profile.name} — ALL RIGHTS RESERVED
             </p>
-            <a
-              href={DASHBOARD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Open Portfolio Dashboard"
-              className="font-display text-lg tracking-wider text-[#0a0a0a] border border-black/30 px-2 py-0.5 leading-none hover:bg-[#0a0a0a] hover:text-[#f7f7f2] transition-colors"
-            >
-              {profile.monogram || 'YB'}
-            </a>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#4a4a45]">
               DESIGNED &amp; BUILT WITH INTENTION
             </p>

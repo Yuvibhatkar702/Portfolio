@@ -21,7 +21,14 @@ const dmMono = DM_Mono({
 });
 
 export const metadata = {
-  title: 'Yuvraj Bhatkar — Software Engineer',
+  title: 'Yuvraj Bhatkar | Full Stack Developer in Pune | React & Node.js',
+  alternates: { canonical: 'https://yuvibhatkar702.github.io/Portfolio/' },
+  openGraph: {
+    title: 'Yuvraj Bhatkar | Software Engineer',
+    description: 'Explore my MERN projects, client websites and engineering experience in Pune.',
+    url: 'https://yuvibhatkar702.github.io/Portfolio/',
+    images: ['https://yuvibhatkar702.github.io/Portfolio/hero-sketch.jpg'],
+  },
   description:
     'Portfolio of Yuvraj Bhatkar — Software Engineer specializing in MERN Stack, React.js, Next.js, Node.js, and MongoDB.',
 };
