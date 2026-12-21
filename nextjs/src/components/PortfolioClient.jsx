@@ -498,6 +498,13 @@ export default function PortfolioClient({ initialData }) {
               {profile.availabilityLine}
             </p>
 
+            <div className="mb-8">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScsLGLp4AO07r4ODcWlFhq97EcbyDN7UK369iz-tgmweKn1eA/viewform" target="_blank" rel="noopener noreferrer"
+                className="inline-block bg-[#ff980e] text-black border border-black px-8 py-4 font-mono text-sm font-medium hover:bg-black hover:text-white transition-colors">
+                SEND A MESSAGE
+              </a>
+              <p className="mt-3 text-sm text-[#4a4a45]">Opens Google Forms in a new tab. You can also email me directly.</p>
+            </div>
             <div className="flex flex-wrap justify-center gap-4 md:gap-6">
               <a
                 href={`mailto:${profile.email}`}
