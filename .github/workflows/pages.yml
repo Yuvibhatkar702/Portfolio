@@ -2,7 +2,7 @@ name: Publish portfolio
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/pages.yml']
+    paths: ['.github/workflows/pages.yml', 'nextjs/src/data/defaultPortfolio.js']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,8 +16,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # Static snapshot from pages-release. Keep server routes out of Pages.
-          ref: 81c96dbb129c6c6649b22371f94232ac018d13c0
+          ref: 9dbda9f65d23f2f10d907e8cdce584437efe7c0b
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: public-content
+          sparse-checkout: nextjs/src/data
+          persist-credentials: false
+      - name: Use reviewed portfolio content from main
+        run: cp public-content/nextjs/src/data/defaultPortfolio.js nextjs/src/data/defaultPortfolio.js
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -30,6 +37,7 @@ jobs:
           test -s out/Yuvraj_Bhatkar_Resume.pdf
           test -s out/hero-sketch.jpg
           test ! -d out/api
+          grep -Fq "https://docs.google.com/forms/d/e/1FAIpQLScsLGLp4AO07r4ODcWlFhq97EcbyDN7UK369iz-tgmweKn1eA/viewform" out/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: nextjs/out
