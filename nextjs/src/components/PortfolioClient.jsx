@@ -370,13 +370,14 @@ export default function PortfolioClient({ initialData }) {
                       type="button"
                       onClick={() => setExpandedIndex(isOpen ? null : project.index)}
                       aria-expanded={isOpen}
-                      className="w-full text-left grid grid-cols-[auto_1fr_auto] items-center gap-5 md:gap-10 py-7 md:py-9 px-1 md:px-4 cursor-pointer group hover:pl-4 md:hover:pl-8 transition-all duration-200 focus:outline-none"
+                      aria-controls={project.id}
+                      className="w-full text-left grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 md:gap-10 py-7 md:py-9 px-1 md:px-4 cursor-pointer group md:hover:pl-8 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                       <span className="font-mono text-[11px] tracking-[0.2em] text-[#4a4a45]">
                         {project.index}
                       </span>
                       <div>
-                        <h3 className="font-display text-3xl md:text-5xl tracking-wide text-[#0a0a0a] group-hover:text-[#ff9100] transition-colors leading-none">
+                        <h3 className="font-display text-[clamp(1.5rem,6vw,2rem)] md:text-5xl [overflow-wrap:anywhere] tracking-wide text-[#0a0a0a] group-hover:text-[#ff9100] transition-colors leading-none">
                           {project.title}
                         </h3>
                         <p className="font-mono text-[11.5px] text-[#4a4a45] mt-2">
@@ -398,8 +399,7 @@ export default function PortfolioClient({ initialData }) {
                       </div>
                     </button>
 
-                    {isOpen && (
-                      <div className="pb-8 pt-1 pl-9 md:pl-16 pr-4 max-w-3xl animate-fade-up">
+                    <div id={project.id} hidden={!isOpen} className="pb-8 pt-1 pl-9 md:pl-16 pr-4 max-w-3xl animate-fade-up">
                         <p className="font-mono text-[12.5px] leading-[1.8] text-[#0a0a0a] mb-3">
                           {project.summary}
                         </p>
@@ -422,7 +422,7 @@ export default function PortfolioClient({ initialData }) {
                               rel="noopener noreferrer"
                               className="font-mono text-[10.5px] tracking-[0.2em] uppercase border border-[#1e1e1a] bg-[#0a0a0a] text-[#f7f7f2] hover:bg-[#ff9100] hover:border-[#ff9100] hover:text-[#0a0a0a] px-4 py-2 transition-colors"
                             >
-                              LIVE SITE ↗
+                              {project.live === 'https://career.bizonance.com/' ? 'OPEN SIGN-IN' : 'LIVE SITE'} ↗
                             </a>
                           )}
                           {project.github && (
@@ -437,7 +437,6 @@ export default function PortfolioClient({ initialData }) {
                           )}
                         </div>
                       </div>
-                    )}
                   </div>
                 );
               })}
@@ -521,6 +520,21 @@ export default function PortfolioClient({ initialData }) {
                     {achievement.description}
                   </p>
                 </div>
+                {data.certifications?.length > 0 && (
+                  <div className="mt-9">
+                    <h3 className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#4a4a45] mb-3">
+                      Certifications
+                    </h3>
+                    <ul className="divide-y divide-black/20 border-y border-black/20">
+                      {data.certifications.map(({ name, issuer, date }) => (
+                        <li key={name} className="py-3">
+                          <h4 className="font-display text-2xl tracking-wide leading-tight">{name}</h4>
+                          <p className="mt-1 font-mono text-xs text-[#4a4a45]">{[issuer, date].filter(Boolean).join(' · ')}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </div>
           </div>

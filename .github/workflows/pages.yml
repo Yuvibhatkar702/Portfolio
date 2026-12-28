@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # Static snapshot from pages-release. Keep server routes out of Pages.
-          ref: 9dbda9f65d23f2f10d907e8cdce584437efe7c0b
+          ref: f4a91adae8d54aee4a68f70f350ef4b745fcf172
           persist-credentials: false
       - uses: actions/checkout@v4
         with:

@@ -3,23 +3,23 @@ export const DEFAULT_PORTFOLIO = {
     name: 'YUVRAJ BHATKAR',
     location: 'PUNE, MAHARASHTRA',
     monogram: 'YB',
-    eyebrow: 'AVAILABLE FOR OPPORTUNITIES — 2026',
+    eyebrow: 'OPEN TO SOFTWARE ENGINEERING ROLES',
     heroBio:
-      'Software Engineer with 1+ year of experience building, deploying & maintaining production MERN-stack web applications, RESTful APIs, and SEO-friendly Next.js interfaces.',
-    aboutQuoteStart: 'I write code that',
-    aboutQuoteHighlight1: 'scales,',
-    aboutQuoteMiddle: 'ships fast, and',
-    aboutQuoteHighlight2: "doesn't break",
-    aboutQuoteEnd: 'in production.',
+      'Software Engineer at BiZONANCE. I build hiring tools, education websites and YuviStack, a study workspace for students.',
+    aboutQuoteStart: 'I build tools for',
+    aboutQuoteHighlight1: 'learning,',
+    aboutQuoteMiddle: 'teaching and',
+    aboutQuoteHighlight2: 'hiring',
+    aboutQuoteEnd: 'online.',
     aboutPara1:
-      "I'm a Software Engineer specializing in full-stack MERN development. I've delivered two live 10+ page client websites with custom RESTful APIs, JWT-authenticated admin panels, and automated workflows.",
+      'At BiZONANCE, I built the Careers application and managed the hiring process, including online assessments. I also built two education websites where visitors can verify certificates and submit admissions enquiries.',
     aboutPara2:
-      'Backed by 500+ solved DSA problems, a B.Tech in IT (8.4 CGPA), and a 1st place finish at the Enigma 8-hour Hackathon, I focus on clean architecture, security, and reliable deployments on Vercel and AWS VPS.',
+      'I work across React and Next.js interfaces, Node.js APIs and MongoDB or MySQL databases. Outside work, I build YuviStack and interactive tools that help students understand algorithms.',
     stackLine:
       'REACT.JS · NEXT.JS · NODE.JS · EXPRESS.JS · MONGODB · POSTGRESQL · AWS',
     email: 'yuvibhatkar702@gmail.com',
     github: 'https://github.com/Yuvibhatkar702',
-    linkedin: 'https://www.linkedin.com/in/yuvraj-bhatkar-b50a0327b',
+    linkedin: 'https://www.linkedin.com/in/yuvraj-bhatkar/',
     resumeUrl: '/Yuvraj_Bhatkar_Resume.pdf',
     availabilityLine:
       'Open to full-time roles & freelance projects — Pune, Maharashtra',
@@ -81,97 +81,178 @@ export const DEFAULT_PORTFOLIO = {
   ],
   projects: [
     {
-      id: 'proj-1',
-      index: '01',
-      title: 'DEVBRAIN — PRODUCTIVITY PLATFORM',
-      stack: 'React.js · Node.js · Express.js · MongoDB · Vite · Tailwind CSS',
-      category: 'FULL-STACK',
-      summary:
-        'MERN platform for developers to manage study notes, DSA tracking, and projects in one unified workspace.',
+      id: "proj-5",
+      index: "01",
+      title: "BIZONANCE CAREERS",
+      stack: "Applications · Online assessments · Hiring dashboard",
+      category: "RECRUITMENT",
+      summary: "I built the hiring application for BiZONANCE and managed the recruitment process from applications and online tests through selection.",
       highlights: [
-        'Secure REST API with JWT authentication, bcrypt password hashing, and rate limiting.',
-        'Mongoose schemas engineered with encrypted user data and clean CRUD workflows.',
+        "Candidates sign in with an email verification code to access their dashboard.",
+        "I connected candidate applications and test results with the hiring workflow so the team could review each stage in one place."
       ],
-      github: 'https://github.com/Yuvibhatkar702',
-      live: '',
+      github: "",
+      live: "https://career.bizonance.com/"
     },
     {
-      id: 'proj-2',
-      index: '02',
-      title: 'MUNICIPAL GRIEVANCE PORTAL',
-      stack: 'React.js · Node.js · Express.js · MongoDB · FastAPI · PyTorch',
-      category: 'AI + RBAC',
-      summary:
-        'Role-based complaint tracking system supporting Admin, Department Head, Officer, and Citizen workflows.',
+      id: "proj-3",
+      index: "02",
+      title: "BITC — INDUSTRIAL TRAINING CENTRE",
+      stack: "Next.js · Tailwind CSS · Express · MongoDB · AWS",
+      category: "CLIENT WEBSITE",
+      summary: "I built the BiZONANCE Industrial Training Centre website so students can explore training opportunities and visitors can verify certificates online.",
       highlights: [
-        'PyTorch image classification microservice (80%+ accuracy) served via FastAPI.',
-        'JWT & OTP verification for secure access, automated via GitHub Actions CI/CD.',
+        "Connected the certificate lookup form to a Node.js API backed by MongoDB.",
+        "Built a JWT-protected admin panel so staff can publish updates without waiting for a developer."
       ],
-      github: 'https://github.com/Yuvibhatkar702',
-      live: '',
+      github: "",
+      live: "https://bitc.bizonance.com/"
     },
     {
-      id: 'proj-3',
-      index: '03',
-      title: 'BIZONANCE INDUSTRIAL TRAINING CENTRE',
-      stack: 'Next.js · Tailwind CSS · Node.js · Express.js · MongoDB · AWS VPS',
-      category: 'LIVE CLIENT',
-      summary:
-        'Production 10+ page MERN-stack website with SEO-friendly Next.js interfaces and an integrated staff CMS.',
+      id: "proj-4",
+      index: "03",
+      title: "B. R. HARNE AYURVEDIC MEDICAL COLLEGE",
+      stack: "Next.js · Tailwind CSS · Node.js · MongoDB · Vercel",
+      category: "CLIENT WEBSITE",
+      summary: "I built a mobile-friendly college website that helps prospective students find courses, explore departments and contact the admissions team.",
       highlights: [
-        'Built JWT-based admin panel so non-technical staff can update content independently.',
-        'Implemented certificate verification and admissions/enquiry forms with automated notifications.',
+        "Validated admissions and enquiry forms in Express and automated notifications for new submissions.",
+        "Added search metadata and Open Graph previews across the site and deployed the frontend on Vercel."
       ],
-      github: '',
-      live: 'https://bitc.bizonance.com',
+      github: "",
+      live: "https://www.brharneayurved.in/"
     },
     {
-      id: 'proj-4',
-      index: '04',
-      title: 'B. R. HARNE AYURVEDIC MEDICAL COLLEGE',
-      stack: 'Next.js · Tailwind CSS · Node.js · Express.js · MongoDB · Vercel',
-      category: 'LIVE CLIENT',
-      summary:
-        'Production 10+ page college portal engineered with Open Graph SEO, responsive layouts, and RESTful backend.',
+      id: "proj-1",
+      index: "04",
+      title: "YUVISTACK — LEARNING WORKSPACE",
+      stack: "React · Vite · Node.js · Express · MongoDB",
+      category: "EDUCATION",
+      summary: "I built YuviStack to keep notes, study plans and practice questions together. Students can organize their work by subject and return to a topic without searching across tabs.",
       highlights: [
-        'Developed RESTful APIs with middleware validation and Mongoose schemas.',
-        'Deployed frontend on Vercel and backend services on an AWS VPS.',
+        "Built a code lab for trying snippets alongside study notes and a tracker for algorithm practice.",
+        "Protected accounts with bcrypt password hashing, JWT authentication and API rate limits."
       ],
-      github: '',
-      live: 'https://brharneayurved.in',
+      github: "https://github.com/Yuvibhatkar702/DevBrain",
+      live: "https://yuvistack.pages.dev/"
     },
+    {
+      id: "proj-6",
+      index: "05",
+      title: "DSA VISUALIZER",
+      stack: "React · JavaScript · Node.js · MongoDB",
+      category: "EDUCATION",
+      summary: "An interactive way to follow the state of an algorithm as each line of code runs.",
+      highlights: [
+        "Built step-by-step views for sliding windows, prefix sums and two-pointer problems.",
+        "Paired recursion trees with a call stack so learners can see when a function returns and how the result moves back to its caller."
+      ],
+      github: "https://github.com/Yuvibhatkar702/DSA-Visualizer",
+      live: ""
+    },
+    {
+      id: "proj-2",
+      index: "06",
+      title: "MUNICIPAL GRIEVANCE PORTAL",
+      stack: "React · Express · MongoDB · FastAPI · PyTorch",
+      category: "CIVIC TECHNOLOGY",
+      summary: "Residents can report a local problem with a photo and track it through resolution. Municipal teams can assign cases and monitor progress.",
+      highlights: [
+        "Built separate views for residents, officers, department heads and administrators with role-based access.",
+        "Served a PyTorch classifier through FastAPI to distinguish road damage, streetlight faults and sanitation issues."
+      ],
+      github: "https://github.com/Yuvibhatkar702/Griviances",
+      live: ""
+    },
+    {
+      id: "proj-7",
+      index: "07",
+      title: "JOB APPLICATION ASSISTANT",
+      stack: "Python · Command-line tools · Form automation",
+      category: "AUTOMATION",
+      summary: "I built a command-line assistant to reuse profile information and answers across job applications.",
+      highlights: [
+        "Separated profile management and saved answers from the logic for each job platform.",
+        "Added a shared menu to launch individual workflows and generate reports."
+      ],
+      github: "",
+      live: ""
+    },
+    {
+      id: "proj-8",
+      index: "08",
+      title: "TRADINGVIEW CHART INDICATORS",
+      stack: "Pine Script · TradingView",
+      category: "DATA VISUALIZATION",
+      summary: "A collection of chart overlays I developed to study price movements across timeframes.",
+      highlights: [
+        "Drew trendlines and marked candle ranges directly on the chart.",
+        "Kept versions of each indicator so I could compare how rule changes affected the displayed signals."
+      ],
+      github: "https://github.com/Yuvibhatkar702/Treading-Indicators",
+      live: ""
+    }
   ],
   experiences: [
     {
-      id: 'exp-1',
-      period: 'JUL 2026 — PRESENT',
-      role: 'SOFTWARE ENGINEER',
-      company: 'BiZONANCE India Pvt. Ltd.',
-      summary:
-        'Built and launched two live 10+ page MERN-stack websites (bitc.bizonance.com & brharneayurved.in). Developed RESTful Node.js/Express APIs with Mongoose schemas, JWT-based staff admin panels, certificate verification, automated admissions notifications, and SEO-friendly Next.js + Tailwind UIs deployed on Vercel and AWS VPS.',
+      id: "exp-1",
+      period: "JUL 2026 — PRESENT",
+      role: "SOFTWARE ENGINEER",
+      company: "BiZONANCE India Pvt. Ltd.",
+      summary: "Built the Careers application and managed hiring from applications through online assessments and selection. Launched two education websites with 10+ pages each, including certificate verification, admissions forms and staff publishing tools. I maintain deployments on Vercel and AWS."
     },
     {
-      id: 'exp-2',
-      period: 'AUG 2025 — FEB 2026',
-      role: 'FULL STACK WEB DEVELOPMENT INTERN',
-      company: 'Progrentures™ Solution Pvt. Ltd.',
-      summary:
-        'Led a team to build an online test portal for students with desktop-based exam features. Engineered reusable React components and Express.js REST APIs, optimized database queries and routing for faster responses, and collaborated on production testing and deployment.',
+      id: "exp-3",
+      period: "DEC 2025 — MAY 2026",
+      role: "FULL STACK WEB DEVELOPMENT INTERN",
+      company: "dotCOM Infotech Pvt. Ltd. · On-site",
+      summary: "Designed a normalized MySQL schema for admissions, payroll, scholarships and accounts. Improved data retrieval speed by 35% with indexes and query changes."
     },
+    {
+      id: "exp-2",
+      period: "AUG 2025 — FEB 2026",
+      role: "FULL STACK WEB DEVELOPMENT INTERN",
+      company: "Progrentures™ Solution Pvt. Ltd. · Remote",
+      summary: "Led a team building an online exam portal for students. Developed reusable React components and Express APIs, optimized queries and helped test and deploy the portal."
+    },
+    {
+      id: "exp-4",
+      period: "JUL 2022 — SEP 2022",
+      role: "WEB DEVELOPMENT INTERN",
+      company: "Compilers Technology",
+      summary: "Worked on a web application and learned how frontend pages exchange data with backend services."
+    }
+  ],
+  certifications: [
+    {
+      name: "Android Developer Virtual Internship",
+      issuer: "EduSkills",
+      date: "Sep 2024"
+    },
+    {
+      name: "AI-ML Virtual Internship",
+      issuer: "EduSkills",
+      date: "Jun 2024"
+    },
+    {
+      name: "Alpha (DSA with Java)",
+      issuer: "Apna College",
+      date: ""
+    }
   ],
   education: [
     {
       id: 'edu-1',
-      period: 'SEP 2023 — JUN 2026',
+      period: 'SEP 2023 — JUL 2026',
       degree: 'B.TECH IN INFORMATION TECHNOLOGY',
-      institution: 'Dr. Babasaheb Ambedkar Technological University (DBATU)',
+      institution: 'J D College of Engineering and Management, Nagpur · Dr. Babasaheb Ambedkar Technological University (DBATU)',
       score: 'CGPA 8.4',
     },
     {
       id: 'edu-2',
-      period: 'AUG 2020 — JUN 2023',
+      period: '2020 — 2023',
       degree: 'DIPLOMA IN INFORMATION TECHNOLOGY',
-      institution: 'Maharashtra State Board of Technical Education',
+      institution: 'Government Polytechnic, Amravati · MSBTE',
       score: '77.16%',
     },
   ],
@@ -179,7 +260,7 @@ export const DEFAULT_PORTFOLIO = {
     badge: 'FEB 2025 · 1ST POSITION',
     title: 'ENIGMA 8-HOUR HACKATHON',
     description:
-      'Secured 1st place at Yeshwantrao Chavan College of Engineering, Nagpur — competing under an 8-hour rapid build constraint.',
+      'Won first place at the Enigma hackathon hosted by Yeshwantrao Chavan College of Engineering, Nagpur.',
   },
 };
 
