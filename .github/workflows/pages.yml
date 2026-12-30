@@ -2,7 +2,7 @@ name: Publish portfolio
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/pages.yml', 'nextjs/src/data/defaultPortfolio.js']
+    paths: ['.github/workflows/pages.yml', 'nextjs/src/data/defaultPortfolio.js', 'nextjs/public/Yuvraj_Bhatkar_Resume.pdf']
   workflow_dispatch:
 permissions:
   contents: read
