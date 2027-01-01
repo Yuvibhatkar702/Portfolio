@@ -1,0 +1,22 @@
+name: Portfolio previews
+on:
+  push:
+    branches: [pages-release]
+    paths: ['tools/previews.cjs', '.github/workflows/previews.yml']
+permissions:
+  contents: read
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts playwright-core@1.57.0
+      - run: node tools/previews.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-previews
+          path: shots
+          retention-days: 1
