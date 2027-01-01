@@ -1,1 +1,1 @@
-export default { output: 'export', basePath: '/Portfolio', images: { unoptimized: true } };
+export default {output:'export',basePath:'/Portfolio',trailingSlash:true,images:{unoptimized:true}};

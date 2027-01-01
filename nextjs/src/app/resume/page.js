@@ -1,0 +1,4 @@
+import {Intro,Experience,Education,Skills,meta} from '@/components/Sections';
+import {profile,resume} from '@/data/site';
+export const metadata=meta('Software engineer résumé','View and download Yuvraj Bhatkar’s full stack software engineering résumé.','resume/');
+export default function Resume(){return <div className="wrap"><Intro tag="Résumé" title="Yuvraj Bhatkar"><p>Full Stack Software Engineer · Pune, Maharashtra</p><div className="buttons"><a className="button" href={resume} download>Download PDF ↓</a><a href={'mailto:'+profile.email}>{profile.email}</a></div></Intro><Experience/><Skills/><Education/></div>}
